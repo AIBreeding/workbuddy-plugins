@@ -12,6 +12,8 @@ This repository packages reusable WorkBuddy plugins built for the [CAAS Big Data
 
 ## Install in WorkBuddy
 
+Installing `xstack` takes two separate steps: register this repository as a marketplace, then install the `xstack` plugin from that marketplace. Adding the marketplace alone only lists `xstack`; it does not install or enable the plugin, so `/xstack-mode` will not appear until step 4 is done.
+
 WorkBuddy desktop installs plugins through its UI, not through slash commands (there is no `/plugin` or `/reload-plugins` command in the desktop chat).
 
 ### Desktop app (recommended)
@@ -21,20 +23,27 @@ WorkBuddy desktop installs plugins through its UI, not through slash commands (t
 3. Enter the marketplace source:
    - GitHub: `AIBreeding/workbuddy-plugins`
    - Local checkout: `/path/to/workbuddy-plugins`
-4. Find `xstack` in the marketplace list and click **安装 / Install**.
+4. Find `xstack` in the marketplace list and click **安装 / Install**. Confirm in **插件管理 / Plugin Management** that `xstack` is installed and enabled.
+5. Open a new conversation (or restart WorkBuddy), type `/`, and confirm `/xstack-mode` appears.
 
-The plugin takes effect immediately after install; no reload or restart is needed. Installed plugin versions are cached under `~/.workbuddy/plugins/cache/<marketplace>/<plugin>/<version>/`, and enabling/disabling/updating is done from the same panel.
+Plugins and skills are loaded when a conversation session starts, so a conversation that was already open during installation keeps its old skill list. Start a new conversation after installing or enabling `xstack` to use `/xstack-mode`. Installed plugin versions are cached under `~/.workbuddy/plugins/cache/<marketplace>/<plugin>/<version>/`, and enabling/disabling/updating is done from the same panel. If `/xstack-mode` is still missing in a new conversation, verify that `xstack` itself is installed and enabled in **插件管理 / Plugin Management**, not just the `workbuddy-plugins` marketplace.
 
 ### Command line (automation / local development)
 
-The bundled helper registers this repository as a local marketplace via the WorkBuddy CLI and installs `xstack` at user scope:
+The bundled helper registers this repository as a local marketplace via the WorkBuddy CLI, installs `xstack` at user scope, and enables it:
 
 ```bash
 make install-local-dry-run   # validate and print the commands without changing state
-make install-local           # register marketplace + install xstack
+make install-local           # register marketplace + install/enable xstack
 ```
 
-It runs `codebuddy plugin marketplace add <repo>` followed by `codebuddy plugin install xstack@workbuddy-plugins --scope user`. If `codebuddy` is not in `PATH`, it defaults to the CLI bundled with WorkBuddy desktop at `/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/bin/codebuddy`; override with `WORKBUDDY_CLI_BIN` if needed.
+It runs `codebuddy plugin marketplace add <repo>` followed by `codebuddy plugin install xstack@workbuddy-plugins --scope user`. A successful install records `xstack@workbuddy-plugins` as enabled in `settings.json` (`enabledPlugins`), so it is enabled in one pass. Verify the result, then start a new WorkBuddy session:
+
+```bash
+codebuddy plugin list        # expect: xstack@workbuddy-plugins, Status: enabled
+```
+
+If `codebuddy` is not in `PATH`, it defaults to the CLI bundled with WorkBuddy desktop at `/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/cli/bin/codebuddy`; override with `WORKBUDDY_CLI_BIN` if needed. If `plugin list` shows `Status: disabled`, enable it with `codebuddy plugin enable xstack@workbuddy-plugins --scope user` (re-run `plugin list` to confirm `Status: enabled`). The CLI keeps `~/.workbuddy` settings next to the desktop app; if enabling fails while writing settings, check `~/.workbuddy/` for a leftover `.*.workbuddy.lock` directory or retry from the desktop plugin panel, then open a new conversation.
 
 ## Repository layout
 
