@@ -1,0 +1,32 @@
+name: Validate plugins
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - ".codebuddy-plugin/marketplace.json"
+      - "**/plugin.json"
+      - "schemas/**"
+      - "scripts/**"
+      - "xstack/**"
+      - ".github/workflows/validate-plugins.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Validate marketplace and plugins
+        run: python3 scripts/validate-plugins.py
+
+      - name: Validate setup-xstack workspace checker syntax
+        run: python3 -m py_compile xstack/skills/setup-xstack/scripts/check_workspace.py

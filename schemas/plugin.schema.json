@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIBreeding/workbuddy-plugins/schemas/plugin.schema.json",
+  "title": "WorkBuddy Agent Plugin Manifest",
+  "description": "Strict Agent Plugins 1.0.0 manifest schema for <plugin>/.codebuddy-plugin/plugin.json with WorkBuddy extension.",
+  "type": "object",
+  "required": ["$schema", "name", "version", "description", "extensions"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "const": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9.-]{0,62}[a-z0-9])?$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "minLength": 3 },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "homepage": { "type": "string", "minLength": 1 },
+    "repository": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "keywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "extensions": {
+      "type": "object",
+      "required": ["ai.workbuddy"],
+      "additionalProperties": false,
+      "properties": {
+        "ai.workbuddy": {
+          "$ref": "./ai-workbuddy.schema.json"
+        }
+      }
+    }
+  }
+}

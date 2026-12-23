@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIBreeding/workbuddy-plugins/schemas/ai-workbuddy.schema.json",
+  "title": "WorkBuddy Agent Plugin extension (extensions[\"ai.workbuddy\"])",
+  "description": "Closed schema for plugin.json -> extensions[\"ai.workbuddy\"] matching WorkBuddy runtime v1.0.0.",
+  "type": "object",
+  "required": ["schemaVersion", "display"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "display": {
+      "type": "object",
+      "required": ["displayName"],
+      "additionalProperties": false,
+      "properties": {
+        "displayName": { "$ref": "#/$defs/localizedText" },
+        "description": { "$ref": "#/$defs/localizedText" }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["server-side", "token"] },
+        "provider_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mcpServers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "preAuth": { "const": "cli" },
+              "needsInjectPOI": { "type": "boolean" },
+              "auth": {
+                "type": "object",
+                "required": ["type", "schema", "headers"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "const": "token" },
+                  "schema": { "const": "./ai.workbuddy/token-schema.json" },
+                  "headers": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "additionalProperties": {
+                      "type": "object",
+                      "required": ["field"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": { "type": "string", "minLength": 1 },
+                        "prefix": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minWorkbuddyVersion": { "$ref": "#/$defs/semver" },
+        "maxWorkbuddyVersion": { "$ref": "#/$defs/semver" },
+        "visible_in": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+          "name": { "type": "string", "pattern": "^\\S(?:.*\\S)?$" },
+          "displayName": { "$ref": "#/$defs/localizedText" },
+          "description": { "$ref": "#/$defs/localizedText" },
+          "provider": { "type": "string", "minLength": 1 },
+          "auth": {
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "enum": ["server-side", "token"] }
+            }
+          },
+          "minWorkbuddyVersion": { "$ref": "#/$defs/semver" },
+          "maxWorkbuddyVersion": { "$ref": "#/$defs/semver" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localizedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "string" },
+        "en": { "type": "string" }
+      }
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
+    }
+  }
+}

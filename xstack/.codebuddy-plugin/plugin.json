@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xstack",
+  "version": "0.1.0",
+  "description": "Rigorous WorkBuddy research workflow stack for crop genomic selection, gene mining, paper wiki reasoning, reproducible experiments, and breeding platform engineering.",
+  "author": {
+    "name": "AIBreeding",
+    "email": "lihuihui@caas.cn",
+    "url": "https://github.com/AIBreeding"
+  },
+  "homepage": "https://github.com/AIBreeding/workbuddy-plugins/tree/main/xstack",
+  "repository": "https://github.com/AIBreeding/workbuddy-plugins",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": [
+    "xstack",
+    "breeding-ai",
+    "genomic-selection",
+    "gwas",
+    "paper-wiki",
+    "research-workflow",
+    "reproducibility"
+  ],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "xstack 育种科研流",
+          "en": "xstack"
+        },
+        "description": {
+          "zh": "面向作物基因组选择与分子设计育种的严谨研究工作流：12 个研究 Playbook、14 条科研与工程原则、26 个技能与 2 个专用子代理。",
+          "en": "Rigorous research workflows for crop genomic selection and molecular design breeding: 12 playbooks, 14 principles, 26 skills, and 2 specialized subagents."
+        }
+      }
+    }
+  }
+}
