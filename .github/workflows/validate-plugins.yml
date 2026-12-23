@@ -15,6 +15,11 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      # Repository was initialized with SHA-256 object format; actions/checkout
+      # defaults to `git init` with SHA-1, which makes `git fetch` fail with
+      # "couldn't find remote ref <sha>". Force SHA-256 init.
+      GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v4
 
